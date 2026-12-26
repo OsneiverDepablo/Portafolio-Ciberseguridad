@@ -1,69 +1,60 @@
-# 🛡️ Portafolio de aprendizaje en ciberseguridad
+# 🛡️ Portafolio de Ciberseguridad | Osneiver Depablo
 
-**Osneiver Depablo**  
-**Objetivo profesional:** Analista SOC Tier 1 / Analista de Ciberseguridad Junior
+**Aspirante a Analista SOC Tier 1 / Analista de Ciberseguridad Junior**
 
-Este repositorio reúne documentación, ejercicios y proyectos académicos relacionados con mi proceso de formación en el **Certificado Profesional de Ciberseguridad de Google en Coursera (en curso)**.
+Estoy desarrollando mis conocimientos en ciberseguridad mediante el **Certificado Profesional de Ciberseguridad de Google en Coursera** y actividades académicas relacionadas con redes, análisis de tráfico, Linux y SQL.
 
-> [!IMPORTANT]
-> **Alcance académico:** Los escenarios de redes e incidentes descritos aquí son hipotéticos o simulados. Los datos y nombres utilizados son ilustrativos. Este repositorio no documenta trabajos para clientes, auditorías empresariales, incidentes reales ni experiencia laboral en ciberseguridad. Los comandos y consultas incluidos son ejemplos de aprendizaje; no se presentan como evidencia de ejecución cuando no se adjuntan resultados verificables.
+Este repositorio reúne proyectos y ejercicios de formación que documento para mostrar los conocimientos que estoy adquiriendo y cómo los aplico. Los escenarios y datos de los ejercicios son académicos, simulados o de práctica; no representan experiencia laboral ni incidentes reales investigados por mí.
 
-## 👨‍💻 Sobre este portafolio
+---
 
-Mi objetivo es desarrollar y documentar progresivamente conocimientos fundamentales para iniciar una carrera en ciberseguridad, con interés particular en monitoreo de seguridad (SOC), análisis inicial de alertas, redes y respuesta a incidentes.
+## 👨‍💻 Perfil profesional
 
-Cada documento explica el objetivo de la actividad, los conceptos estudiados, el análisis propuesto y sus limitaciones. A medida que realice laboratorios prácticos verificables, incorporaré procedimientos, resultados y evidencias auténticas, indicando claramente el entorno utilizado.
+Mi objetivo es iniciar mi carrera en el área de ciberseguridad, especialmente en una posición de **SOC Tier 1 o Analista de Ciberseguridad Junior**. Me interesa continuar desarrollando habilidades de análisis, revisión de eventos, documentación y respuesta inicial ante posibles incidentes de seguridad.
 
-## 🎓 Formación
+## 🛠️ Conocimientos y herramientas
 
-- **Certificado Profesional de Ciberseguridad de Google — Coursera:** en curso.
-
-Los trabajos se relacionan con temas de aprendizaje del programa y se identifican como proyectos académicos. La inclusión de una herramienta significa que forma parte del tema estudiado o del procedimiento propuesto; no implica necesariamente que se haya ejecutado en un laboratorio.
-
-## 🧰 Áreas de aprendizaje
-
-| Área | Temas y herramientas |
+| Área | Conocimientos y herramientas |
 | --- | --- |
-| Redes | TCP/IP, DNS, HTTP/HTTPS, direccionamiento y segmentación LAN |
-| Análisis de tráfico | Conceptos de Wireshark, tcpdump, lectura de paquetes y patrones TCP |
-| Seguridad | Defensa en profundidad, mínimo privilegio y NIST Cybersecurity Framework |
-| Linux | Terminal Bash, permisos de archivos y `chmod` |
-| SQL | `SELECT`, `WHERE`, operadores lógicos y `LIKE` |
-| Documentación | Escenarios, análisis, limitaciones, conclusiones y recomendaciones |
+| 🌐 Redes | Fundamentos TCP/IP, DNS, HTTP/HTTPS, direccionamiento IP y segmentación LAN |
+| 🔎 Análisis de tráfico | Fundamentos de Wireshark y tcpdump, lectura de paquetes y patrones TCP |
+| 💻 Linux | Terminal Bash, inspección de archivos y administración de permisos con chmod |
+| 🗄️ SQL | SELECT, WHERE, AND, OR, NOT y LIKE para filtrar registros |
+| 🔐 Seguridad | Mínimo privilegio, defensa en profundidad, firewalls y NIST Cybersecurity Framework |
+| 📝 Documentación | Análisis de escenarios, revisión de observaciones y recomendaciones de seguridad |
 
 ## 📂 Proyectos académicos
 
 ### 🌐 Redes y análisis de tráfico
 
-1. **[Proyecto 1 — Diseño conceptual y segmentación segura de una LAN](./proyecto-1-diseno-red-lan.md)**  
-   Propuesta didáctica de segmentación mediante VLAN, controles de acceso y firewall.
+1. **[Diseño y segmentación segura de una red LAN](./proyecto-1-diseno-red-lan.md)**  
+   Diseño conceptual de una arquitectura LAN con segmentación, controles perimetrales y recomendaciones de seguridad.
 
-2. **[Proyecto 2 — Análisis de un escenario DoS (ICMP Flood) con NIST](./proyecto-2-analisis-dos-nist.md)**  
-   Caso hipotético para estudiar identificación, protección, detección, respuesta y recuperación.
+2. **[Análisis de un escenario DoS (ICMP Flood) con NIST](./proyecto-2-analisis-dos-nist.md)**  
+   Análisis de un escenario académico de denegación de servicio y organización de medidas según el marco NIST.
 
-3. **[Proyecto 3 — Fundamentos de análisis TCP y posible SYN Flood](./proyecto-3-analisis-syn-flood-wireshark.md)**  
-   Estudio conceptual del saludo de tres vías TCP y de indicadores que podrían revisarse en Wireshark.
+3. **[Análisis de tráfico TCP y posible SYN Flood con Wireshark](./proyecto-3-analisis-syn-flood-wireshark.md)**  
+   Estudio del establecimiento de conexiones TCP y de patrones que pueden requerir una investigación adicional.
 
-4. **[Proyecto 4 — Tráfico HTTP y riesgo On-Path](./proyecto-4-analisis-http-on-path-tcpdump.md)**  
-   Ejercicio documental sobre DNS, HTTP, HTTPS y los límites de las observaciones de tráfico.
+4. **[Análisis de tráfico HTTP y riesgo On-Path con tcpdump](./proyecto-4-analisis-http-on-path-tcpdump.md)**  
+   Revisión de conceptos DNS, HTTP y HTTPS, y de los riesgos asociados a comunicaciones sin cifrar.
 
 ### 💻 Linux y SQL
 
-5. **[Proyecto 5 — Permisos de archivos y directorios en Linux](./proyecto-5-permisos-linux.md)**  
-   Guía académica de lectura de permisos y ejemplos de comandos Bash y `chmod`.
+5. **[Administración de permisos de archivos y directorios en Linux](./proyecto-5-permisos-linux.md)**  
+   Estudio de permisos y comandos Bash como ls y chmod, aplicando el principio de mínimo privilegio.
 
-6. **[Proyecto 6 — Consultas SQL sobre registros de práctica](./proyecto-6-consultas-sql.md)**  
-   Ejemplos de filtrado de datos ficticios mediante `SELECT`, `WHERE`, `AND`, `OR`, `NOT` y `LIKE`.
+6. **[Filtrado de registros con consultas SQL](./proyecto-6-consultas-sql.md)**  
+   Ejercicios de consultas SQL para filtrar registros de inicio de sesión y datos de empleados de práctica.
 
-## 📌 Criterios de transparencia
+## 🎓 Formación
 
-- Los escenarios de red e incidentes se presentan como hipotéticos o simulados.
-- Los datos, usuarios, organizaciones y direcciones de ejemplo no identifican sistemas reales.
-- Una hipótesis o indicador potencial no se describe como un ataque confirmado.
-- Los comandos y consultas son material didáctico y no prueban por sí solos que se hayan ejecutado.
-- Solo añadiré capturas, resultados y evidencias cuando procedan de una práctica que haya realizado y pueda describir con precisión.
-- No atribuyo estos ejercicios a experiencia laboral ni a servicios prestados a terceros.
+- **Certificado Profesional de Ciberseguridad de Google — Coursera:** en curso.
+
+## 🎯 Objetivo del portafolio
+
+Documentar mi proceso de aprendizaje, reforzar mis conocimientos técnicos y continuar desarrollando habilidades para iniciar mi carrera en ciberseguridad.
 
 ---
 
-*Este repositorio refleja mi proceso de aprendizaje y se actualizará conforme avance en el Certificado Profesional de Ciberseguridad de Google en Coursera.*
+*Este portafolio se actualizará a medida que avance en mi formación y desarrolle nuevas actividades y laboratorios académicos.*
