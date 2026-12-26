@@ -1,80 +1,75 @@
-# 🚨 Proyecto académico 2 — Análisis de un escenario DoS (ICMP Flood) con NIST
+# 🚨 Laboratorio 2: Análisis de un escenario DoS (ICMP Flood) con el marco NIST
 
-**Formación:** Certificado Profesional de Ciberseguridad de Google — Coursera (en curso)  
-**Tipo:** Caso académico hipotético  
-**Área:** Fundamentos de seguridad y respuesta a incidentes  
-**Estado:** Análisis documental; no corresponde a un incidente investigado.
+🎓 **Tipo:** Proyecto académico simulado  
+📚 **Formación:** Certificado Profesional de Ciberseguridad de Google – Coursera  
+🔐 **Área:** Análisis de seguridad y respuesta a incidentes
 
-## 1. Objetivo
+## 🎯 1. Objetivo
 
-Estudiar un escenario hipotético de posible denegación de servicio (DoS) asociado a un volumen inusual de tráfico ICMP y organizar actividades de análisis y respuesta utilizando las funciones del NIST Cybersecurity Framework (CSF).
+Analizar un escenario académico de posible denegación de servicio (DoS) relacionado con tráfico ICMP y organizar las actividades de análisis y respuesta utilizando el NIST Cybersecurity Framework (CSF).
 
-## 2. Descripción del escenario
+## 📝 2. Descripción del escenario
 
-Una organización ficticia reporta lentitud e interrupciones intermitentes en algunos servicios de red. Como hipótesis inicial, se considera un posible ICMP Flood.
+El ejercicio plantea que una organización ficticia experimenta lentitud e interrupciones en algunos servicios de red. Como parte del análisis se estudia la posibilidad de que exista un volumen inusual de tráfico ICMP.
 
-La hipótesis no confirma que exista un ataque. Una investigación real necesitaría recopilar y correlacionar evidencias, como registros de firewall, métricas de ancho de banda, utilización de recursos, capturas de paquetes y comparación con el comportamiento habitual.
+El escenario permite revisar qué información sería útil para comprender el problema: registros de firewall, métricas de red, utilización de recursos, capturas de paquetes y comportamiento habitual de los servicios.
 
-## 3. Análisis organizado mediante NIST CSF
+## 🔎 3. Análisis según NIST CSF
 
-### Identificar
-- Determinar qué activos y servicios podrían estar afectados.
-- Establecer el alcance a partir de registros disponibles.
-- Identificar dependencias de red y servicios críticos.
-- Documentar la información que falta para evaluar la hipótesis.
+### 1. Identificar
+- Reconocer los activos y servicios que podrían estar afectados.
+- Determinar el alcance del problema.
+- Revisar las dependencias de red y los servicios críticos.
 
-### Proteger
+### 2. Proteger
 - Revisar las reglas del firewall.
-- Evaluar controles para el tráfico ICMP sin interrumpir funciones legítimas.
+- Limitar tráfico innecesario cuando sea apropiado.
+- Mantener los sistemas y dispositivos actualizados.
 - Reducir servicios expuestos que no sean necesarios.
-- Mantener dispositivos y sistemas actualizados.
 
-### Detectar
-- Establecer una línea base de tráfico normal.
-- Vigilar variaciones de volumen, latencia y consumo de ancho de banda.
-- Correlacionar alertas con registros de firewall, IDS/IPS o SIEM, cuando existan.
+### 3. Detectar
+- Comparar el tráfico con su comportamiento habitual.
+- Revisar variaciones de ancho de banda y latencia.
+- Correlacionar registros de firewall, IDS/IPS o SIEM cuando estén disponibles.
 
-### Responder
-- Validar la alerta antes de clasificarla como incidente.
-- Identificar servicios afectados y posibles causas.
-- Aplicar medidas de contención proporcionales y autorizadas.
+### 4. Responder
+- Validar las alertas y determinar los servicios afectados.
+- Documentar las observaciones y las posibles causas.
+- Considerar medidas de contención proporcionales.
 - Escalar el caso según los procedimientos establecidos.
-- Preservar registros y documentar las decisiones.
 
-### Recuperar
-- Restaurar servicios de forma controlada.
-- Verificar disponibilidad y funcionamiento.
-- Vigilar recurrencias.
-- Documentar lecciones aprendidas y oportunidades de mejora.
+### 5. Recuperar
+- Comprobar la disponibilidad de los servicios.
+- Supervisar posibles recurrencias.
+- Documentar las lecciones aprendidas.
 
-## 4. Evidencias que se necesitarían en una investigación real
+## 🛡️ 4. Fuentes de información útiles
 
-| Fuente | Qué ayudaría a revisar |
+| Fuente | Información que puede aportar |
 | --- | --- |
-| Registros del firewall | Origen, destino, protocolo y volumen observado |
-| Métricas de red | Variaciones respecto a una línea base |
-| Captura de paquetes | Protocolos y patrones presentes en el tráfico |
-| Métricas del servidor | Uso de CPU, memoria y capacidad de red |
+| Firewall | Origen, destino, protocolo y volumen de tráfico |
+| Métricas de red | Variaciones de ancho de banda y latencia |
+| Captura de paquetes | Protocolos y patrones de comunicación |
+| Servidor | Uso de CPU, memoria y recursos de red |
 | Línea de tiempo | Relación entre eventos y afectación del servicio |
 
-Esta tabla describe fuentes que sería necesario consultar; no afirma que dichas evidencias se hayan recopilado para este escenario.
+## 🧠 5. Conocimientos adquiridos
 
-## 5. Criterios para evitar conclusiones prematuras
+- Conceptos de disponibilidad y denegación de servicio.
+- Funcionamiento general del protocolo ICMP.
+- Revisión de posibles eventos de seguridad.
+- Importancia de los registros y métricas de red.
+- Aplicación de las funciones del NIST CSF.
+- Organización de actividades de respuesta a incidentes.
 
-Un aumento de tráfico ICMP puede tener causas legítimas o deberse a errores de configuración, pruebas, congestión u otros problemas. Para clasificarlo como incidente se necesita contexto y evidencia correlacionada. No debe atribuirse intención maliciosa basándose únicamente en un volumen elevado de paquetes.
+## 📌 6. Conclusión
 
-## 6. Aprendizajes
+Este ejercicio permitió estudiar cómo analizar un posible escenario de denegación de servicio y organizar las acciones de seguridad mediante las funciones de NIST: Identificar, Proteger, Detectar, Responder y Recuperar.
 
-- Diferencia entre una interrupción del servicio y un ataque DoS confirmado.
-- Función general del protocolo ICMP.
-- Importancia de validar alertas con distintas fuentes.
-- Organización de actividades de seguridad mediante NIST CSF.
-- Documentación de decisiones y acciones de respuesta.
+La revisión de distintas fuentes de información es importante para comprender el comportamiento de la red y determinar qué medidas podrían ser necesarias.
 
-## 7. Conclusión
+**Nota:** Escenario académico simulado utilizado con fines de aprendizaje en el contexto de la formación en Coursera.
 
-El caso hipotético permite practicar una estructura de análisis para una posible denegación de servicio. El primer paso responsable es validar la información disponible, determinar el impacto y evitar atribuir la causa a un ataque sin evidencia suficiente.
+---
 
-**Nota académica:** Escenario ficticio elaborado con fines educativos en el contexto de la formación en Coursera. No se investigó ni atendió un incidente real.
-
-[⬅️ Volver al portafolio](./README.md)
+[⬅️ Volver al portafolio principal](./README.md)
