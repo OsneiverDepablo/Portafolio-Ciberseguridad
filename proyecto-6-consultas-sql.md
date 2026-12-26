@@ -1,22 +1,23 @@
-# 🗄️ Proyecto académico 6 — Consultas SQL sobre registros de práctica
+# 🗄️ Laboratorio 6: Filtrado de registros de seguridad y empleados con SQL
 
-**Formación:** Certificado Profesional de Ciberseguridad de Google — Coursera (en curso)  
-**Tipo:** Ejercicio académico guiado  
-**Tecnología estudiada:** SQL  
-**Estado:** Consultas de ejemplo sobre tablas y datos ficticios; no se afirma haber consultado bases de datos empresariales.
+🎓 **Tipo:** Proyecto académico guiado  
+📚 **Formación:** Certificado Profesional de Ciberseguridad de Google – Coursera  
+🛠️ **Tecnología:** SQL  
+🔐 **Área:** Análisis y filtrado de datos
 
-> [!IMPORTANT]
-> Los nombres de tablas, empleados, fechas y registros son ilustrativos o pertenecen a conjuntos de datos de práctica. No representan información real de una organización.
+## 🎯 1. Objetivo
 
-## 1. Objetivo
+Practicar consultas SQL para filtrar registros de intentos de inicio de sesión y datos de empleados utilizando operadores lógicos y condiciones de búsqueda.
 
-Estudiar cómo utilizar consultas SQL para filtrar registros de intentos de inicio de sesión y datos de empleados mediante `SELECT`, `WHERE`, `AND`, `OR`, `NOT` y `LIKE`.
+## 📝 2. Descripción del ejercicio
 
-## 2. Consultas sobre registros de autenticación
+La actividad utiliza tablas de práctica llamadas `log_in_attempts` y `employees`. A través de diferentes consultas se estudia cómo localizar registros que cumplen determinadas condiciones.
 
-Los ejemplos suponen una tabla de práctica llamada `log_in_attempts`.
+Los datos y nombres de las tablas corresponden al ejercicio académico.
 
-### Intentos fallidos después de una hora determinada
+## 🔎 3. Consultas de registros de autenticación
+
+### 1. Intentos fallidos después de las 18:00
 
 ```sql
 SELECT *
@@ -24,9 +25,9 @@ FROM log_in_attempts
 WHERE login_time > '18:00' AND success = 0;
 ```
 
-La consulta combina dos condiciones: hora posterior a las 18:00 e intento no exitoso. La interpretación de `success = 0` depende de cómo esté definido el campo en la tabla utilizada.
+Esta consulta combina dos condiciones: la hora del intento y su estado.
 
-### Intentos en dos fechas específicas
+### 2. Intentos registrados en dos fechas
 
 ```sql
 SELECT *
@@ -35,9 +36,9 @@ WHERE login_date = '2022-05-08'
    OR login_date = '2022-05-09';
 ```
 
-`OR` permite incluir filas que coincidan con cualquiera de las fechas indicadas.
+El operador `OR` permite incluir registros que coincidan con cualquiera de las fechas.
 
-### Registros cuyo país no comienza con un prefijo
+### 3. Filtrar registros por país
 
 ```sql
 SELECT *
@@ -45,13 +46,11 @@ FROM log_in_attempts
 WHERE NOT country LIKE 'MEX%';
 ```
 
-`LIKE` permite buscar patrones de texto y `%` representa cero o más caracteres. `NOT` invierte la condición.
+La consulta utiliza `NOT` y `LIKE` para excluir los registros cuyo país comienza con el prefijo indicado.
 
-## 3. Consultas sobre empleados ficticios
+## 👥 4. Consultas sobre empleados
 
-Los siguientes ejemplos utilizan una tabla ilustrativa llamada `employees`.
-
-### Personal de Marketing en oficinas cuyo nombre comienza con East
+### 4. Empleados de Marketing en oficinas cuyo nombre comienza con East
 
 ```sql
 SELECT *
@@ -60,7 +59,7 @@ WHERE department = 'Marketing'
   AND office LIKE 'East%';
 ```
 
-### Personal de Finanzas o Ventas
+### 5. Empleados de Finanzas o Ventas
 
 ```sql
 SELECT *
@@ -69,7 +68,7 @@ WHERE department = 'Finance'
    OR department = 'Sales';
 ```
 
-### Excluir al departamento de Tecnología de la Información
+### 6. Excluir empleados del departamento de Tecnología de la Información
 
 ```sql
 SELECT *
@@ -77,39 +76,33 @@ FROM employees
 WHERE NOT department = 'Information Technology';
 ```
 
-## 4. Resumen de operadores
+## 📊 5. Operadores SQL utilizados
 
-| Operador | Función | Ejemplo de uso |
-| --- | --- | --- |
-| `SELECT` | Selecciona columnas o registros | Consultar una tabla |
-| `WHERE` | Filtra filas según una condición | Buscar registros específicos |
-| `AND` | Exige que se cumplan todas las condiciones | Hora y estado del intento |
-| `OR` | Acepta cualquiera de las condiciones | Dos fechas o departamentos |
-| `NOT` | Niega una condición | Excluir un departamento |
-| `LIKE` | Busca coincidencias con patrones | Prefijos de país u oficina |
-| `%` | Representa cero o más caracteres | `East%` |
+| Operador | Función |
+| --- | --- |
+| `SELECT` | Seleccionar datos de una tabla |
+| `WHERE` | Filtrar registros |
+| `AND` | Exigir que se cumplan varias condiciones |
+| `OR` | Aceptar cualquiera de las condiciones |
+| `NOT` | Excluir registros que cumplen una condición |
+| `LIKE` | Buscar coincidencias con patrones |
+| `%` | Representar cero o más caracteres |
 
-## 5. Consideraciones para interpretar resultados
+## 🧠 6. Conocimientos adquiridos
 
-- Confirmar los nombres y tipos de columnas antes de ejecutar una consulta.
-- Verificar cómo se representan los intentos exitosos y fallidos.
-- Revisar los formatos de fecha y hora.
-- Tener en cuenta valores nulos y diferencias de mayúsculas/minúsculas según el motor SQL.
-- No interpretar un resultado filtrado como prueba de actividad maliciosa sin contexto adicional.
+- Consultas de datos con SELECT.
+- Filtrado de registros con WHERE.
+- Uso de operadores lógicos AND, OR y NOT.
+- Búsqueda de patrones con LIKE.
+- Aplicación de consultas SQL a registros de autenticación.
+- Organización y revisión de información mediante filtros.
 
-## 6. Aprendizajes
+## 📌 7. Conclusión
 
-- Consultar información mediante `SELECT`.
-- Filtrar filas con `WHERE`.
-- Combinar condiciones con `AND` y `OR`.
-- Excluir registros con `NOT`.
-- Buscar patrones con `LIKE` y el comodín `%`.
-- Comprender por qué el esquema y el contexto de los datos importan en un análisis.
+Esta práctica permitió reforzar el uso de consultas SQL para localizar información específica dentro de conjuntos de datos. Los operadores lógicos y filtros facilitan la revisión de registros y son una base útil para tareas de análisis de información en ciberseguridad.
 
-## 7. Conclusión
+**Nota:** Ejercicio académico con datos de práctica, relacionado con la formación en Coursera.
 
-La actividad permite estudiar consultas que ayudan a localizar información relevante dentro de conjuntos de datos. SQL es una herramienta útil para explorar registros, siempre teniendo en cuenta el esquema, el contexto y las limitaciones de los datos.
+---
 
-**Nota académica:** Este documento presenta ejemplos educativos con tablas y datos ficticios, relacionados con la formación en Coursera. No afirma que se hayan analizado registros reales de empleados ni de una empresa.
-
-[⬅️ Volver al portafolio](./README.md)
+[⬅️ Volver al portafolio principal](./README.md)
