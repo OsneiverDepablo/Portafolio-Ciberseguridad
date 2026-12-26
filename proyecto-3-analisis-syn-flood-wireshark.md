@@ -1,69 +1,70 @@
-# 🔎 Proyecto académico 3 — Fundamentos de análisis TCP y posible SYN Flood
+# 🔎 Laboratorio 3: Análisis de tráfico TCP y posible SYN Flood con Wireshark
 
-**Formación:** Certificado Profesional de Ciberseguridad de Google — Coursera (en curso)  
-**Tipo:** Ejercicio académico de análisis conceptual  
-**Herramienta estudiada:** Wireshark  
-**Estado:** Guía de análisis; no se adjunta una captura de tráfico ejecutada.
+🎓 **Tipo:** Proyecto académico  
+📚 **Formación:** Certificado Profesional de Ciberseguridad de Google – Coursera  
+🛠️ **Herramienta:** Wireshark  
+🔐 **Área:** Análisis de tráfico de red
 
-## 1. Objetivo
+## 🎯 1. Objetivo
 
-Comprender el establecimiento de conexiones TCP y estudiar qué patrones podrían justificar una investigación sobre un posible SYN Flood.
+Estudiar el establecimiento de conexiones TCP y reconocer patrones de tráfico que podrían estar relacionados con un posible SYN Flood.
 
-## 2. Escenario hipotético
+## 📝 2. Descripción del escenario
 
-El caso plantea que el sitio web de una organización imaginaria presenta tiempos de espera. Se propone examinar una captura de tráfico de laboratorio para comprender cómo identificar solicitudes TCP SYN y determinar si las conexiones completan el proceso de establecimiento.
+El ejercicio plantea un escenario de laboratorio en el que un servicio web presenta tiempos de espera. Se revisan los conceptos necesarios para analizar solicitudes de conexión TCP y comprender qué elementos pueden llamar la atención durante una revisión de tráfico.
 
-Las direcciones de documentación, como `192.0.2.0/24` y `203.0.113.0/24`, están reservadas para ejemplos y no deben interpretarse como indicadores de sistemas maliciosos reales.
+## 📚 3. Conceptos revisados: saludo de tres vías TCP
 
-## 3. Recordatorio: establecimiento de conexión TCP
-
-El saludo de tres vías (*three-way handshake*) comprende:
+Una conexión TCP comienza habitualmente con tres pasos:
 
 1. **SYN:** el cliente solicita iniciar una conexión.
 2. **SYN-ACK:** el servidor responde a la solicitud.
 3. **ACK:** el cliente confirma la respuesta y se completa el establecimiento.
 
-Un número inusual de solicitudes SYN que no completan el proceso puede justificar una revisión. Por sí solo, ese patrón no demuestra que exista un ataque.
+La presencia de muchas solicitudes SYN que no completan el intercambio puede ser un indicador que merece revisión, aunque también puede tener otras causas.
 
-## 4. Elementos que se estudiarían en Wireshark
+## 🔍 4. Elementos de análisis en Wireshark
 
 - Paquetes con la bandera SYN.
 - Respuestas SYN-ACK.
-- ACK finales y conexiones completadas.
-- Retransmisiones y conexiones incompletas.
-- Direcciones de origen y destino, puertos y marcas de tiempo.
-- Correlación con errores de aplicación y métricas del servidor.
+- Paquetes ACK finales.
+- Conexiones incompletas y retransmisiones.
+- Direcciones IP y puertos de origen y destino.
+- Marcas de tiempo y secuencia de los paquetes.
 
-## 5. Interpretación prudente
+## 📊 5. Interpretación de posibles observaciones
 
-| Observación posible | Interpretación |
+| Elemento | Interpretación |
 | --- | --- |
-| Muchas solicitudes SYN | Puede ser actividad normal o anómala; requiere contexto |
-| Conexiones que no completan el saludo | Puede justificar una revisión adicional |
-| Retransmisiones | Pueden relacionarse con pérdida, congestión u otros problemas |
-| Errores de tiempo de espera | No prueban por sí solos un SYN Flood |
+| Solicitudes SYN repetidas | Patrón que puede requerir una revisión adicional |
+| Conexiones que no completan el saludo | Pueden indicar conexiones incompletas |
+| Retransmisiones TCP | Pueden relacionarse con pérdida o congestión |
+| Errores de tiempo de espera | Requieren correlación con otros registros |
 
-Para evaluar la causa se necesitaría correlacionar la captura con métricas del servidor, estado de las conexiones, registros de red y una línea de tiempo. Una captura aislada puede ser insuficiente para atribuir el problema a un ataque.
+Para comprender la causa de un problema es importante comparar la captura con métricas del servidor, registros de red y el comportamiento habitual del servicio.
 
-## 6. Recomendaciones generales
+## 🛡️ 6. Recomendaciones
 
-- Comparar el tráfico con una línea base adecuada.
-- Revisar el proceso completo de conexión TCP y las retransmisiones.
-- Correlacionar la captura con registros del firewall y del servidor.
-- Evaluar controles defensivos, como SYN cookies o límites de tasa, según la plataforma.
-- Conservar la evidencia y documentar el método de análisis.
+- Revisar el intercambio TCP completo.
+- Comparar el tráfico con una línea base.
+- Correlacionar las observaciones con registros del servidor y firewall.
+- Estudiar medidas defensivas como SYN cookies, según la plataforma.
+- Documentar los elementos relevantes del análisis.
 
-## 7. Aprendizajes
+## 🧠 7. Conocimientos adquiridos
 
 - Funcionamiento del saludo de tres vías TCP.
-- Significado de las banderas TCP relevantes para el establecimiento de conexiones.
-- Diferencia entre conexiones incompletas y un ataque confirmado.
-- Importancia de combinar distintas fuentes de evidencia.
+- Identificación de banderas TCP.
+- Lectura de paquetes mediante Wireshark.
+- Reconocimiento de conexiones incompletas.
+- Diferencia entre un patrón sospechoso y un incidente confirmado.
 
-## 8. Conclusión
+## 📌 8. Conclusión
 
-Este ejercicio académico permite estudiar patrones TCP que podrían requerir investigación. Una conclusión sobre un posible SYN Flood debe basarse en evidencias adicionales y no únicamente en un número elevado de paquetes SYN.
+Este laboratorio permitió estudiar el proceso de establecimiento de conexiones TCP y los elementos que pueden revisarse al investigar un posible SYN Flood. El análisis de tráfico debe complementarse con información de otros sistemas para comprender correctamente lo ocurrido.
 
-**Nota académica:** Escenario hipotético con fines educativos, relacionado con la formación en Coursera. No representa un ataque real investigado ni una respuesta en producción.
+**Nota:** Ejercicio académico relacionado con la formación en Coursera.
 
-[⬅️ Volver al portafolio](./README.md)
+---
+
+[⬅️ Volver al portafolio principal](./README.md)
