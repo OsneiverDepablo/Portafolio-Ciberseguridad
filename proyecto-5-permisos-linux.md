@@ -1,41 +1,37 @@
-# 💻 Proyecto académico 5 — Permisos de archivos y directorios en Linux
+# 💻 Laboratorio 5: Administración de permisos de archivos y directorios en Linux
 
-**Formación:** Certificado Profesional de Ciberseguridad de Google — Coursera (en curso)  
-**Tipo:** Ejercicio académico guiado  
-**Herramientas y comandos estudiados:** Terminal Bash, `ls` y `chmod`  
-**Estado:** Ejemplos de comandos para un entorno de práctica; no se presentan como evidencia de una auditoría real.
+🎓 **Tipo:** Proyecto académico  
+📚 **Formación:** Certificado Profesional de Ciberseguridad de Google – Coursera  
+🛠️ **Entorno:** Linux y terminal Bash  
+🔐 **Área:** Administración y seguridad de sistemas
 
-## 1. Objetivo
+## 🎯 1. Objetivo
 
-Aprender a interpretar permisos de archivos y directorios en Linux y estudiar cómo modificarlos para aplicar el principio de mínimo privilegio.
+Estudiar cómo inspeccionar y modificar los permisos de archivos y directorios en Linux mediante comandos de Bash, aplicando el principio de mínimo privilegio.
 
-## 2. Escenario de práctica ilustrativo
+## 📝 2. Descripción del escenario
 
-Se considera un entorno Linux de aprendizaje con usuarios, grupos y archivos de ejemplo. Los nombres y rutas son ilustrativos y no corresponden a sistemas de una empresa real.
+El ejercicio considera un entorno Linux de práctica con archivos, directorios, usuarios y grupos. El propósito es comprender cómo se asignan los permisos y cómo pueden modificarse para limitar accesos innecesarios.
 
-## 3. Inspección de permisos
+## 🔎 3. Inspección de permisos
 
-Los siguientes comandos son ejemplos para un directorio de práctica:
+Para consultar los archivos y directorios se utilizan comandos como:
 
 ```bash
-cd /home/usuario/proyectos
 ls -l
 ls -la
 ```
 
-- `ls -l` muestra información detallada, incluidos permisos, propietario y grupo.
-- `ls -la` incluye también los archivos ocultos.
+- `ls -l`: muestra información detallada, incluidos permisos, propietario y grupo.
+- `ls -la`: incluye también los archivos ocultos.
 
-La ruta debe existir en el entorno donde se realice el ejercicio; no debe asumirse que está presente en todos los sistemas.
+## 📚 4. Interpretación de permisos
 
-## 4. Interpretación de permisos
+Ejemplo: `-rwxr-x---`
 
-Ejemplo de cadena: `-rwxr-x---`
-
-- El primer carácter indica el tipo de elemento.
-- Los siguientes tres caracteres corresponden al propietario.
-- Los tres siguientes corresponden al grupo.
-- Los últimos tres corresponden a otros usuarios.
+- **Propietario:** permisos de lectura, escritura y ejecución.
+- **Grupo:** permisos de lectura y ejecución.
+- **Otros usuarios:** no tienen permisos.
 
 Permisos básicos:
 
@@ -43,11 +39,13 @@ Permisos básicos:
 - `w`: escritura.
 - `x`: ejecución.
 
-En directorios, `x` permite atravesar el directorio; `r` permite listar su contenido y `w` permite modificar entradas, normalmente junto con `x`.
+En los directorios, el permiso `x` permite acceder o atravesar el directorio, mientras que `r` permite listar su contenido.
 
-## 5. Ejemplos de modificación con chmod
+## ⚙️ 5. Modificación de permisos con chmod
 
-La notación simbólica de `chmod` permite agregar o retirar permisos. Los siguientes comandos son ejemplos y deben probarse únicamente sobre archivos de práctica:
+La herramienta `chmod` permite modificar los permisos de archivos y directorios.
+
+Ejemplos de comandos utilizados en ejercicios de práctica:
 
 ```bash
 chmod o-w archivo_ejemplo.txt
@@ -56,54 +54,43 @@ chmod o-r datos_ejemplo.txt
 ls -l
 ```
 
-- `u`: propietario.
-- `g`: grupo.
-- `o`: otros usuarios.
-- `-`: retirar el permiso indicado.
-
-Después de cada cambio se puede consultar nuevamente `ls -l` para comprobar el estado de los permisos.
-
-### Archivos ocultos
-
-Los nombres que comienzan con punto se muestran con `ls -la`. Ejemplo:
+También se puede trabajar con archivos ocultos:
 
 ```bash
-chmod u-w,g-w,o-r .archivo_oculto.txt
 ls -la
+chmod u-w,g-w,o-r .archivo_ejemplo.txt
 ```
 
-### Directorios
-
-Ejemplo para retirar permisos de ejecución al grupo y a otros usuarios en un directorio de práctica:
+Para consultar los permisos de un directorio:
 
 ```bash
-chmod g-x,o-x carpeta_ejemplo
 ls -ld carpeta_ejemplo
 ```
 
-`ls -ld` muestra los permisos del directorio en sí. Retirar el permiso `x` puede impedir que esos usuarios atraviesen el directorio, por lo que se debe comprender el impacto antes de aplicar el cambio.
+Después de realizar modificaciones es importante revisar nuevamente los permisos para comprobar los cambios.
 
-## 6. Buenas prácticas
+## 🛡️ 6. Buenas prácticas
 
-- Revisar propietario y grupo antes de cambiar permisos.
+- Revisar el propietario y grupo de cada archivo.
 - Evitar permisos más amplios de lo necesario.
-- Comprender el efecto de `x` en directorios.
-- Verificar los cambios después de cada comando.
-- Probar primero en archivos y directorios de práctica.
-- Evitar comandos recursivos sin revisar su alcance.
+- Aplicar el principio de mínimo privilegio.
+- Comprender el efecto de los permisos en archivos y directorios.
+- Verificar los cambios después de utilizar chmod.
 
-## 7. Aprendizajes
+## 🧠 7. Conocimientos adquiridos
 
-- Uso de `ls -l` y `ls -la`.
-- Interpretación de permisos de propietario, grupo y otros.
-- Modificación de permisos mediante `chmod`.
-- Diferencias entre permisos de archivos y directorios.
+- Uso de comandos básicos de Bash.
+- Inspección de archivos con ls.
+- Interpretación de permisos de Linux.
+- Administración de accesos mediante chmod.
 - Aplicación del principio de mínimo privilegio.
 
-## 8. Conclusión
+## 📌 8. Conclusión
 
-La actividad permite estudiar cómo Linux controla el acceso a archivos y directorios. La revisión cuidadosa de permisos y la verificación posterior son prácticas importantes para reducir accesos innecesarios.
+Este laboratorio permitió estudiar la administración de permisos en Linux y comprender cómo los controles de acceso ayudan a proteger archivos y directorios. El uso adecuado de ls y chmod facilita la revisión y gestión de permisos en un sistema.
 
-**Nota académica:** Los comandos y rutas se presentan como ejemplos educativos relacionados con la formación en Coursera. Este documento no afirma que se haya auditado un sistema real ni modificado equipos de una organización.
+**Nota:** Actividad académica relacionada con el Certificado Profesional de Ciberseguridad de Google en Coursera.
 
-[⬅️ Volver al portafolio](./README.md)
+---
+
+[⬅️ Volver al portafolio principal](./README.md)
